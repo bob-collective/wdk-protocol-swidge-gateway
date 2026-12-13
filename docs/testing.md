@@ -64,6 +64,7 @@ Fund them:
 - **BTC address** — send at least 30 000 sats (~0.0003 BTC) to cover the `AMOUNT_SATS` default plus fees. This fits a ~$50 test wallet; bump `AMOUNT_SATS` if you funded more.
 - **EVM address** — send at least 50 USDT (`AMOUNT_USDT` default = 50 000 000 in 6-decimal units) and a small amount of ETH for gas estimation (≥ 0.001 ETH).
 - **Tron address** (`T…`, BIP-44 `m/44'/195'`) — only needed for the Tron offramp legs. Send at least 50 USDT-TRC20 plus ~30 TRX so the approve and offramp calls have energy/bandwidth headroom. The Tron node defaults to `https://tron-rpc.publicnode.com`; override with `TRON_RPC_URL` (a dedicated endpoint avoids shared-IP rate limits in CI).
+- **Regenerating `src/tokens.ts`** — `pnpm gen:tokens` reads the live route matrix from the Gateway API. It uses `https://gateway-api-mainnet.gobob.xyz` by default; set `GATEWAY_API_URL` (see `.env.op`) when you need a different endpoint because the default is geo-blocked from your region.
 
 ---
 
